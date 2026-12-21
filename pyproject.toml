@@ -37,3 +37,4 @@ rcc = ["data/*.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["sumo: integration tests requiring Eclipse SUMO"]

@@ -10,3 +10,8 @@ results/routes/
 *.log
 *.tmp
 .DS_Store
+
+results/smoke/
+results/quick/
+results/full/
+results/*_sync.json

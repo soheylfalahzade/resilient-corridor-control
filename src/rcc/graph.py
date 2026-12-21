@@ -414,16 +414,20 @@ def load_osm_cache_subgraph(
         if str(d.get("tier", "")).lower() in ("motorway", "trunk", "primary", "secondary", "arterial", "collector")
         or any(k in str(d.get("highway", "")).lower() for k in ("motorway", "trunk", "primary", "secondary", "tertiary"))
     ]
-    if len(art_edges) >= target_nodes * 2:
+    if len(art_edges) >= target_nodes * 4:
         skel = core.edge_subgraph(art_edges).copy()
         ss = sorted(nx.strongly_connected_components(skel), key=len, reverse=True)
-        if len(ss[0]) >= max(14, target_nodes // 2):
+        if len(ss[0]) >= max(40, target_nodes * 2):
             core = skel.subgraph(ss[0]).copy()
 
     # Contract degree-2 chains before selecting a compact urban district.
-    core = _contract_degree2(core)
-    sccs = sorted(nx.strongly_connected_components(core), key=len, reverse=True)
-    core = core.subgraph(sccs[0]).copy()
+    core_c = _contract_degree2(core)
+    sccs = sorted(nx.strongly_connected_components(core_c), key=len, reverse=True)
+    if len(sccs[0]) >= target_nodes:
+        core = core_c.subgraph(sccs[0]).copy()
+    else:
+        sccs = sorted(nx.strongly_connected_components(core), key=len, reverse=True)
+        core = core.subgraph(sccs[0]).copy()
 
     # Pick central high-degree seed node near geometric centroid.
     xs = [float(d.get("x", 0.0)) for _, d in core.nodes(data=True)]
@@ -438,7 +442,7 @@ def load_osm_cache_subgraph(
     selected: list[object] = []
     seen: set[object] = {seed}
     q = [seed]
-    while q and len(selected) < target_nodes:
+    while q and len(selected) < max(target_nodes * 2, 48):
         u = q.pop(0)
         selected.append(u)
         nbrs = sorted(
