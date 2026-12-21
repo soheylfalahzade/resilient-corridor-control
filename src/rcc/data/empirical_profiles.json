@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "rfv_yolov4tiny": {
+    "source": "real-footage-perception-validation/results/analysis.json",
+    "conditions": {
+      "clear": {"sev_0.0": {"retention": 1.0, "count_ratio": 1.6101, "reliable_frac": 1.0}},
+      "dirt": {
+        "sev_0.5": {"retention": 0.9937, "count_ratio": 1.6038, "reliable_frac": 0.9728},
+        "sev_1.0": {"retention": 0.9874, "count_ratio": 1.6038, "reliable_frac": 0.9728}
+      },
+      "fog": {
+        "sev_0.5": {"retention": 0.7358, "count_ratio": 0.9686, "reliable_frac": 0.8315},
+        "sev_1.0": {"retention": 0.3459, "count_ratio": 0.4214, "reliable_frac": 0.0870}
+      },
+      "glare": {
+        "sev_0.5": {"retention": 0.9686, "count_ratio": 1.4528, "reliable_frac": 1.0},
+        "sev_1.0": {"retention": 0.7170, "count_ratio": 0.9748, "reliable_frac": 0.8315}
+      },
+      "night": {
+        "sev_0.5": {"retention": 0.7296, "count_ratio": 0.9623, "reliable_frac": 0.8315},
+        "sev_1.0": {"retention": 0.0, "count_ratio": 0.0, "reliable_frac": 0.0}
+      },
+      "rain": {
+        "sev_0.5": {"retention": 0.5346, "count_ratio": 0.7673, "reliable_frac": 0.4293},
+        "sev_1.0": {"retention": 0.4277, "count_ratio": 0.6792, "reliable_frac": 0.1304}
+      },
+      "blackout": {
+        "sev_1.0": {"retention": 0.0, "count_ratio": 0.0, "reliable_frac": 0.0}
+      }
+    },
+    "monitor_auc": {
+      "temporal_combined": 0.9387,
+      "cross_video_eu_to_us": 0.9046,
+      "cross_video_us_to_eu": 0.9256
+    }
+  },
+  "relmon": {
+    "source": "perception-reliability-monitor/docs/results/eval_results.json",
+    "quality_only": {"auc": 0.8734, "ece": 0.0704},
+    "health_only": {"auc": 0.9010, "ece": 0.0777},
+    "combined": {"auc": 0.9382, "ece": 0.0487}
+  },
+  "oaqe": {
+    "source": "occlusion-aware-queue-estimation/docs/benchmark/summary.csv",
+    "naive_count": {"mae_m": 5.219, "rmse_m": 10.920, "bias_m": -1.162, "count_mae": 0.644},
+    "visible_chain": {"mae_m": 4.481, "rmse_m": 11.226, "bias_m": -2.841, "count_mae": 0.579},
+    "full": {"mae_m": 4.630, "rmse_m": 11.440, "bias_m": -0.631, "count_mae": 0.607}
+  },
+  "evperc": {
+    "source": "ev-perception-for-preemption/docs/results/results.json",
+    "class_only": {"thr": 0.70, "det_rate": 0.68, "far": 0.01333, "median_lead_m": 91.57, "auc": 0.9894},
+    "flash_only": {"thr": 0.90, "det_rate": 0.65, "far": 0.00167, "median_lead_m": 57.82, "auc": 0.9185},
+    "fused": {"thr": 0.85, "det_rate": 0.77, "far": 0.00167, "median_lead_m": 67.44, "auc": 0.9953},
+    "map_matching": {"hmm_acc": 0.9744, "nn_acc": 0.8997, "heading_err_deg_median": 1.62},
+    "latency_cpu_ms": {"p50": 1.117, "p95": 1.920, "p99": 2.578}
+  },
+  "vtts": {
+    "source": "vision-travel-time-sensing/docs/results/results.json",
+    "association": {
+      "gated": {"precision": 0.898, "recall": 0.846, "median_abs_tt_err_s": 0.289},
+      "appearance": {"precision": 0.583, "recall": 0.803, "median_abs_tt_err_s": 0.289},
+      "fifo": {"precision": 0.188, "recall": 0.449, "median_abs_tt_err_s": 0.272}
+    },
+    "tomography_lam0p5": {"mape_covered": 0.255, "mape_uncovered": 0.212, "mape_all": 0.238},
+    "free_flow": {"mape_all": 0.564},
+    "global_median": {"mape_all": 0.260}
+  },
+  "pacc": {
+    "source": "perception-aware-corridor-control/docs/results",
+    "vph_700": {"cam_loss_added_s": 12.5, "aware_delta_s": -7.9, "aware_ci95": [-10.3, -5.4], "share_recovered": 0.63},
+    "vph_900": {"cam_loss_added_s": 21.7, "aware_delta_s": -14.4, "aware_ci95": [-17.5, -11.3], "share_recovered": 0.66}
+  },
+  "carla_bytetrack": {
+    "source": "phase2_bridge/REPORT_E16_D.md",
+    "cells": {
+      "light_ClearNoon": {
+        "n": 6, "actor_mean": 3.840, "bias": 0.332, "mae": 0.476, "recall": 0.951,
+        "id_ratio": 1.313, "ids_per_actor": 1.183, "id_switches": 24.667,
+        "det_ms_mean": 67.864, "trk_p50_ms": 104.21, "trk_p99_ms": 171.40, "trk_max_ms": 230.4,
+        "decision_p99_ms": 0.06, "read_obs_p99_ms": 3.27,
+        "fp_emerg_frames": 2.667, "det_frames": 1280.833, "stale_steps": 1.0
+      },
+      "light_Fog": {
+        "n": 6, "actor_mean": 3.840, "bias": 0.221, "mae": 0.757, "recall": 0.832,
+        "id_ratio": 1.859, "ids_per_actor": 1.651, "id_switches": 69.500,
+        "det_ms_mean": 66.796, "trk_p50_ms": 98.95, "trk_p99_ms": 165.82, "trk_max_ms": 223.9,
+        "decision_p99_ms": 0.06, "read_obs_p99_ms": 3.30,
+        "fp_emerg_frames": 3.500, "det_frames": 1280.833, "stale_steps": 1.0
+      },
+      "busy_ClearNoon": {
+        "n": 6, "actor_mean": 8.748, "bias": 0.728, "mae": 1.057, "recall": 0.938,
+        "id_ratio": 1.536, "ids_per_actor": 1.352, "id_switches": 132.833,
+        "det_ms_mean": 67.572, "trk_p50_ms": 108.82, "trk_p99_ms": 174.44, "trk_max_ms": 624.6,
+        "decision_p99_ms": 0.06, "read_obs_p99_ms": 4.87,
+        "fp_emerg_frames": 7.500, "det_frames": 1534.167, "stale_steps": 1.0
+      },
+      "busy_Fog": {
+        "n": 6, "actor_mean": 8.748, "bias": -0.930, "mae": 1.787, "recall": 0.722,
+        "id_ratio": 1.995, "ids_per_actor": 1.837, "id_switches": 206.333,
+        "det_ms_mean": 67.211, "trk_p50_ms": 106.04, "trk_p99_ms": 170.40, "trk_max_ms": 205.4,
+        "decision_p99_ms": 0.06, "read_obs_p99_ms": 5.17,
+        "fp_emerg_frames": 5.500, "det_frames": 1534.167, "stale_steps": 1.0
+      }
+    }
+  },
+  "carla_e16_baselines": {
+    "source": "phase2_bridge/REPORT_E16.md",
+    "stage_N_delay_ng_mean": {
+      "va_g": 12.03, "fva": 11.90, "act_sb": 13.44, "v4": 11.28, "webster_avg": 11.21, "webster_tod": 17.20
+    },
+    "stage_T1_blackout_delay_ng_mean": {
+      "va_g": 10.19, "va_t": 10.92, "va_s": 11.06, "act_sb": 11.11, "v4": 11.06
+    },
+    "stage_T3_shell_violations": {
+      "shell0": {"phase_jump": 0, "short_yellow": 0, "short_green": 0, "failovers": 0.0},
+      "shell2": {"phase_jump": 0, "short_yellow": 2, "short_green": 0, "failovers": 11.2},
+      "shell10": {"phase_jump": 0, "short_yellow": 6, "short_green": 3, "failovers": 59.3}
+    }
+  }
+}

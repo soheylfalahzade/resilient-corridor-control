@@ -1,0 +1,103 @@
+{
+  "bridge_dir": "/mnt/c/Users/Admin/Documents/phase2_bridge",
+  "bridge_available": true,
+  "e16_d_cells": {
+    "light_ClearNoon": {
+      "n": 6,
+      "actor_mean": 3.84,
+      "bias": 0.332,
+      "mae": 0.476,
+      "recall": 0.951,
+      "id_ratio": 1.313,
+      "ids_per_actor": 1.183,
+      "id_switches": 24.667,
+      "det_ms_mean": 67.864,
+      "trk_p50_ms": 104.21,
+      "trk_p99_ms": 171.4,
+      "trk_max_ms": 230.4,
+      "decision_p99_ms": 0.06,
+      "read_obs_p99_ms": 3.27,
+      "fp_emerg_frames": 2.667,
+      "det_frames": 1280.833,
+      "stale_steps": 1.0
+    },
+    "light_Fog": {
+      "n": 6,
+      "actor_mean": 3.84,
+      "bias": 0.221,
+      "mae": 0.757,
+      "recall": 0.832,
+      "id_ratio": 1.859,
+      "ids_per_actor": 1.651,
+      "id_switches": 69.5,
+      "det_ms_mean": 66.796,
+      "trk_p50_ms": 98.95,
+      "trk_p99_ms": 165.82,
+      "trk_max_ms": 223.9,
+      "decision_p99_ms": 0.06,
+      "read_obs_p99_ms": 3.3,
+      "fp_emerg_frames": 3.5,
+      "det_frames": 1280.833,
+      "stale_steps": 1.0
+    },
+    "busy_ClearNoon": {
+      "n": 6,
+      "actor_mean": 8.748,
+      "bias": 0.728,
+      "mae": 1.057,
+      "recall": 0.938,
+      "id_ratio": 1.536,
+      "ids_per_actor": 1.352,
+      "id_switches": 132.833,
+      "det_ms_mean": 67.572,
+      "trk_p50_ms": 108.82,
+      "trk_p99_ms": 174.44,
+      "trk_max_ms": 624.6,
+      "decision_p99_ms": 0.06,
+      "read_obs_p99_ms": 4.87,
+      "fp_emerg_frames": 7.5,
+      "det_frames": 1534.167,
+      "stale_steps": 1.0
+    },
+    "busy_Fog": {
+      "n": 6,
+      "actor_mean": 8.748,
+      "bias": -0.93,
+      "mae": 1.787,
+      "recall": 0.722,
+      "id_ratio": 1.995,
+      "ids_per_actor": 1.837,
+      "id_switches": 206.333,
+      "det_ms_mean": 67.211,
+      "trk_p50_ms": 106.04,
+      "trk_p99_ms": 170.4,
+      "trk_max_ms": 205.4,
+      "decision_p99_ms": 0.06,
+      "read_obs_p99_ms": 5.17,
+      "fp_emerg_frames": 5.5,
+      "det_frames": 1534.167,
+      "stale_steps": 1.0
+    }
+  },
+  "e17_status": "2026-12-22 01:13:39 | B stat webster_avg seed 7602 | job 105/288 | ETA 7.1 h",
+  "e17_tuned_cfg": {
+    "chosen": "mg20",
+    "cfg": {
+      "max_green": 20.0
+    },
+    "score": {
+      "base": 11.374287648978907,
+      "mg45": 10.789319736021731,
+      "mg30": 9.122044723333511,
+      "mg20": 8.247653973691522,
+      "mg30p2": 8.737505627796347
+    },
+    "dev_seeds": [
+      7500,
+      7507
+    ],
+    "frozen_at_local": "2026-12-22 00:24:17 +0330"
+  },
+  "e18_status": "missing",
+  "e18_reports": {}
+}

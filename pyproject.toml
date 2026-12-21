@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resilient-corridor-control"
+version = "0.1.0"
+description = "Sparse-camera resilient network traffic control and emergency priority under empirical perception errors."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "networkx>=2.8",
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+sumo = ["traci>=1.16", "sumolib>=1.16"]
+dev = ["pytest>=7.2"]
+
+[project.scripts]
+rcc-smoke = "rcc.cli:main_smoke"
+rcc-run = "rcc.cli:main_run"
+rcc-sync-carla = "rcc.cli:main_sync_carla"
+rcc-report = "rcc.cli:main_report"
+rcc-figures = "rcc.cli:main_figures"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rcc = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

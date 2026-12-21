@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "resilient-corridor-control: Sparse-Camera Network Signal Control and Emergency Priority Under Empirical Perception Errors"
+message: "If you use this software, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Falahzade"
+    given-names: "Soheyl"
+repository-code: "https://github.com/soheylfalahzade/resilient-corridor-control"
+license: MIT
+version: "0.1.0"
